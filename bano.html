@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ECOS — Baño anexo</title>
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/componentes.css">
+</head>
+<body>
+  <a class="skip-link" href="#contenido-principal">Saltar al contenido principal</a>
+
+  <div class="juego">
+    <header class="cabecera">
+      <h1 class="cabecera__titulo"><strong>ECOS</strong> · Capítulo 1: El despertar</h1>
+      <div class="cabecera__estado">
+        <span class="objetivo-pill">Objetivo: Encuentra una forma de abrir la puerta</span>
+        <div class="audio-cabecera">
+          <svg class="audio-cabecera__icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+          <span class="audio-cabecera__etiqueta">Exploración</span>
+          <audio class="audio-cabecera__control" controls autoplay loop preload="auto" aria-label="Música ambiental de exploración">
+            <source src="assets/audio/musica-exploracion.mp3" type="audio/mpeg">
+          </audio>
+        </div>
+      </div>
+    </header>
+
+    <main id="contenido-principal" class="escena-marco">
+      <!-- Sonido único de pasos al acceder al baño (sin bucle) -->
+      <audio autoplay preload="auto" aria-hidden="true">
+        <source src="assets/audio/pasos-puerta.mp3" type="audio/mpeg">
+      </audio>
+      <!-- Estado 07.1: El reflejo -->
+      <section id="espejo" class="estado-target" aria-label="Mirarse en el espejo">
+        <div class="escena">
+          <img class="escena__imagen" src="assets/images/web/bano-espejo.jpg" alt="Reflejo en el espejo de un hombre de 37 años, cabello oscuro desordenado, barba corta y aspecto cansado.">
+        </div>
+
+        <div class="panel-narrativo">
+          <p class="narracion">Se acerca al espejo. El hombre que tiene delante reproduce cada uno de sus movimientos. Se toca la mejilla, como si necesitara comprobar que aquel rostro le pertenece.</p>
+          <p class="pensamiento">Soy yo… ¿verdad?</p>
+          <p class="dialogo">—¿Quién soy?</p>
+          <p class="narracion">Permanece inmóvil, esperando que aparezca algún recuerdo. No llega ninguno.</p>
+          <div class="audio-fx-grupo">
+            <div class="audio-fx">
+              <svg class="audio-fx__icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+              <span class="audio-fx__etiqueta">Respiración</span>
+              <audio class="audio-fx__control" controls loop preload="none" aria-label="Respiración del protagonista frente al espejo en bucle">
+                <source src="assets/audio/respiracion-protagonista.mp3" type="audio/mpeg">
+              </audio>
+            </div>
+          </div>
+          <div class="acciones">
+            <a class="btn-accion btn-accion--primario" href="#">Apartarse del espejo</a>
+            <a class="btn-accion btn-accion--secundario" href="laboratorio.html">Volver al laboratorio</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Estado 07.2: El agua -->
+      <section id="lavabo" class="estado-target" aria-label="Lavarse las manos">
+        <div class="escena">
+          <img class="escena__imagen" src="assets/images/web/bano-manos.jpg" alt="Primer plano de las manos del protagonista bajo el agua fría que corre desde el grifo del lavabo.">
+        </div>
+
+        <div class="panel-narrativo">
+          <p class="narracion">Abre el grifo. El agua fría recorre sus dedos y alivia la tensión de sus manos. Durante unos segundos, deja de pensar en la habitación y en las preguntas que no sabe responder.</p>
+          <p class="pensamiento">Al menos esto me resulta familiar.</p>
+          <div class="audio-fx-grupo">
+            <div class="audio-fx">
+              <svg class="audio-fx__icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+              <span class="audio-fx__etiqueta">Agua</span>
+              <audio class="audio-fx__control" controls preload="none" aria-label="Sonido de agua corriente en el grifo">
+                <source src="assets/audio/grifo-agua.mp3" type="audio/mpeg">
+              </audio>
+            </div>
+          </div>
+          <div class="acciones">
+            <a class="btn-accion btn-accion--primario" href="#">Cerrar el grifo</a>
+            <a class="btn-accion btn-accion--secundario" href="laboratorio.html">Volver al laboratorio</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Estado inicial (07): Vista general del baño -->
+      <section class="estado-default" aria-label="Baño anexo">
+        <div class="escena">
+          <img class="escena__imagen" src="assets/images/web/bano-vista.jpg" alt="Pequeño baño industrial deteriorado con espejo, lavabo y puerta corredera de salida hacia el laboratorio.">
+          <div class="escena__hotspots">
+            <a class="hotspot" href="laboratorio.html" style="--x: 11%; --y: 12%; --w: 15%; --h: 68%;" aria-label="Volver al laboratorio">
+              <span class="hotspot__etiqueta">Volver al laboratorio</span>
+            </a>
+            <a class="hotspot" href="#espejo" style="--x: 41%; --y: 12%; --w: 20%; --h: 30%;" aria-label="Mirarse en el espejo">
+              <span class="hotspot__etiqueta">Mirarse en el espejo</span>
+            </a>
+            <a class="hotspot" href="#lavabo" style="--x: 39.5%; --y: 43.5%; --w: 20.5%; --h: 21%;" aria-label="Lavarse las manos en el lavabo">
+              <span class="hotspot__etiqueta">Lavarse las manos</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="panel-narrativo">
+          <p class="narracion">El espacio es estrecho. La humedad ha dejado marcas en las paredes. Frente al lavabo, un espejo devuelve una imagen apenas visible.</p>
+          <div class="acciones">
+            <a class="btn-accion btn-accion--secundario" href="#espejo">Mirarse en el espejo</a>
+            <a class="btn-accion btn-accion--secundario" href="#lavabo">Lavarse las manos</a>
+            <a class="btn-accion btn-accion--primario" href="laboratorio.html">Volver al laboratorio</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="pie-utilidades">
+      <span>Fase 2 · Baño anexo (exploración opcional)</span>
+      <span><a href="laboratorio.html">Volver al laboratorio</a></span>
+    </footer>
+  </div>
+</body>
+</html>

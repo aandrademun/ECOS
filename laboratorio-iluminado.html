@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ECOS — Laboratorio iluminado</title>
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/componentes.css">
+</head>
+<body>
+  <a class="skip-link" href="#contenido-principal">Saltar al contenido principal</a>
+
+  <div class="juego">
+    <header class="cabecera">
+      <h1 class="cabecera__titulo"><strong>ECOS</strong> · Capítulo 1: El despertar</h1>
+      <div class="cabecera__estado">
+        <span class="objetivo-pill">Objetivo: Sal del laboratorio</span>
+        <div class="audio-cabecera">
+          <svg class="audio-cabecera__icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+          <span class="audio-cabecera__etiqueta">Exploración</span>
+          <audio class="audio-cabecera__control" controls autoplay loop preload="auto" aria-label="Música ambiental de exploración">
+            <source src="assets/audio/musica-exploracion.mp3" type="audio/mpeg">
+          </audio>
+        </div>
+      </div>
+    </header>
+
+    <main id="contenido-principal" class="escena-marco">
+      <div class="escena transicion-entrada">
+        <img class="escena__imagen" src="assets/images/web/laboratorio-luz.jpg" alt="El laboratorio completamente iluminado con las luces principales encendidas y la puerta de salida desbloqueada.">
+        <div class="escena__hotspots">
+          <a class="hotspot" href="pasillo.html" style="--x: 70.5%; --y: 24.5%; --w: 14%; --h: 34%;" aria-label="Abrir la puerta y salir al pasillo">
+            <span class="hotspot__etiqueta">Abrir la puerta y salir</span>
+          </a>
+        </div>
+      </div>
+
+      <section class="panel-narrativo" aria-label="Laboratorio con suministro restablecido">
+        <p class="narracion">Bajo la luz, la estancia parece distinta. Sin embargo, las respuestas siguen sin aparecer. El indicador de la puerta se ilumina.</p>
+        <p class="pensamiento">Por fin. Quizá encuentre a alguien al otro lado.</p>
+        <div class="acciones">
+          <a class="btn-accion btn-accion--primario" href="pasillo.html">Abrir la puerta y salir</a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="pie-utilidades">
+      <span>Fase 3 · Suministro restablecido</span>
+      <span>Solo la salida permanece activa</span>
+    </footer>
+  </div>
+</body>
+</html>

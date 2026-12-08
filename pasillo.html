@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ECOS — Las dos puertas</title>
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/componentes.css">
+</head>
+<body>
+  <a class="skip-link" href="#contenido-principal">Saltar al contenido principal</a>
+
+  <div class="juego">
+    <header class="cabecera">
+      <h1 class="cabecera__titulo"><strong>ECOS</strong> · Capítulo 1: El despertar</h1>
+      <div class="cabecera__estado">
+        <span class="objetivo-pill">Decisión final</span>
+        <div class="audio-cabecera">
+          <svg class="audio-cabecera__icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+          <span class="audio-cabecera__etiqueta">Exploración</span>
+          <audio class="audio-cabecera__control" controls autoplay loop preload="auto" aria-label="Música ambiental de exploración en el pasillo">
+            <source src="assets/audio/musica-exploracion.mp3" type="audio/mpeg">
+          </audio>
+        </div>
+      </div>
+    </header>
+
+    <main id="contenido-principal" class="escena-marco">
+      <!-- Sonido único de pasos al salir al pasillo (sin bucle) -->
+      <audio autoplay preload="auto" aria-hidden="true">
+        <source src="assets/audio/pasos-puerta.mp3" type="audio/mpeg">
+      </audio>
+      <div class="escena transicion-entrada">
+        <img class="escena__imagen" src="assets/images/web/pasillo.jpg" alt="Pasillo industrial silencioso y simétrico con una puerta cerrada a la izquierda y otra puerta cerrada a la derecha.">
+        <div class="escena__hotspots">
+          <a class="hotspot" href="final-a.html" style="--x: 19%; --y: 16%; --w: 12%; --h: 68%;" aria-label="Entrar por la puerta izquierda">
+            <span class="hotspot__etiqueta">Puerta izquierda</span>
+          </a>
+          <a class="hotspot" href="final-b.html" style="--x: 72%; --y: 16%; --w: 13%; --h: 69%;" aria-label="Entrar por la puerta derecha">
+            <span class="hotspot__etiqueta">Puerta derecha</span>
+          </a>
+        </div>
+      </div>
+
+      <section class="panel-narrativo" aria-label="Elección en el pasillo">
+        <p class="narracion">La puerta se abre. Al otro lado, un pasillo vacío se extiende ante él. No hay voces ni señales de movimiento. Solo dos puertas y el tenue sonido de la instalación.</p>
+        <p class="pensamiento">¿Qué habrá detrás?</p>
+        <div class="acciones">
+          <a class="btn-accion btn-accion--primario" href="final-a.html">Entrar por la puerta izquierda</a>
+          <a class="btn-accion btn-accion--primario" href="final-b.html">Entrar por la puerta derecha</a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="pie-utilidades">
+      <span>Fase 4 · Pasillo</span>
+      <span><a href="laboratorio-iluminado.html">Paso anterior</a></span>
+    </footer>
+  </div>
+</body>
+</html>

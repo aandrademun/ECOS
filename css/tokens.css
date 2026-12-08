@@ -1,0 +1,71 @@
+/* ==========================================================================
+   ECOS — Variables de diseño (Tokens)
+   Paleta fría, verde grisácea y desaturada coherente con las ilustraciones.
+   ========================================================================== */
+
+:root {
+  /* Superficies */
+  --color-fondo: #070a09;
+  --color-fondo-elevado: #0d1311;
+  --color-superficie: rgba(13, 20, 18, 0.92);
+  --color-superficie-alta: #15201c;
+  --color-velo-modal: rgba(4, 7, 6, 0.88);
+
+  /* Bordes */
+  --color-borde: rgba(146, 173, 162, 0.22);
+  --color-borde-activo: rgba(154, 212, 188, 0.65);
+
+  /* Tipografía */
+  --color-texto: #c7d4ce;
+  --color-texto-fuerte: #eaf1ed;
+  --color-texto-atenuado: #8ea098;
+  --color-pensamiento: #a9c7ba;
+
+  /* Acentos funcionales */
+  --color-acento: #74b49b;
+  --color-acento-suave: rgba(116, 180, 155, 0.16);
+  --color-foco: #b6f0d8;
+  --color-alerta: #d95a4c;
+  --color-alerta-suave: rgba(217, 90, 76, 0.18);
+
+  /* Familias tipográficas del sistema (sin dependencias externas) */
+  --fuente-base: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, Roboto, "Helvetica Neue", Arial, sans-serif;
+  --fuente-mono: ui-monospace, "Cascadia Mono", "Segoe UI Mono", Consolas, monospace;
+
+  /* Escala tipográfica fluida */
+  --texto-xs: clamp(0.75rem, 0.72rem + 0.15vw, 0.85rem);
+  --texto-sm: clamp(0.875rem, 0.84rem + 0.2vw, 0.975rem);
+  --texto-base: clamp(0.95rem, 0.9rem + 0.25vw, 1.075rem);
+  --texto-lg: clamp(1.1rem, 1rem + 0.45vw, 1.35rem);
+  --texto-xl: clamp(1.4rem, 1.2rem + 1vw, 2.2rem);
+
+  /* Espaciado */
+  --espacio-2xs: 0.25rem;
+  --espacio-xs: 0.5rem;
+  --espacio-sm: 0.75rem;
+  --espacio-md: 1rem;
+  --espacio-lg: 1.5rem;
+  --espacio-xl: 2rem;
+
+  /* Radios y sombras */
+  --radio-sm: 4px;
+  --radio-md: 8px;
+  --radio-lg: 12px;
+  --sombra-panel: 0 18px 48px rgba(0, 0, 0, 0.65);
+
+  /* Anchos máximos */
+  --ancho-max-juego: 1180px;
+
+  /* Capas (z-index) */
+  --z-imagen: 1;
+  --z-hotspots: 10;
+  --z-narrativa: 20;
+  --z-cabecera: 30;
+  --z-modal: 100;
+  --z-transicion: 200;
+
+  /* Tiempos */
+  --t-rapido: 180ms ease;
+  --t-medio: 420ms ease;
+  --t-lento: 1100ms ease;
+}

@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ECOS — Cuadro eléctrico</title>
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/componentes.css">
+</head>
+<body>
+  <a class="skip-link" href="#contenido-principal">Saltar al contenido principal</a>
+
+  <div class="juego">
+    <header class="cabecera">
+      <h1 class="cabecera__titulo"><strong>ECOS</strong> · Capítulo 1: El despertar</h1>
+      <div class="cabecera__estado">
+        <span class="objetivo-pill">Objetivo: Encuentra una forma de abrir la puerta</span>
+        <div class="audio-cabecera">
+          <svg class="audio-cabecera__icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+          <span class="audio-cabecera__etiqueta">Exploración</span>
+          <audio class="audio-cabecera__control" controls autoplay loop preload="auto" aria-label="Música ambiental de exploración">
+            <source src="assets/audio/musica-exploracion.mp3" type="audio/mpeg">
+          </audio>
+        </div>
+      </div>
+    </header>
+
+    <main id="contenido-principal" class="escena-marco">
+      <!-- Estado 08.1: Configuración 1 (Dañado / nueva sobrecarga) -->
+      <section id="config-1" class="estado-target" aria-label="Configuración 1: sobrecarga">
+        <div class="escena efecto-sobrecarga">
+          <img class="escena__imagen" src="assets/images/web/panel-danado.jpg" alt="Cuadro eléctrico con los tres pilotos apagados tras saltar las protecciones por sobrecarga.">
+        </div>
+
+        <div class="panel-narrativo">
+          <p class="aviso-estado aviso-estado--alerta"><strong>Fallo en la línea:</strong> las protecciones han saltado y los tres circuitos vuelven a quedar apagados.</p>
+          <p class="narracion">Los interruptores chisporrotean al intentar forzar la línea principal. Un chasquido interrumpe de nuevo el paso de corriente y los tres pilotos vuelven a apagarse.</p>
+          <p class="pensamiento">Ese ajuste sobrecarga la línea dañada. Tengo que probar otra combinación.</p>
+          <div class="audio-fx-grupo">
+            <div class="audio-fx">
+              <svg class="audio-fx__icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+              <span class="audio-fx__etiqueta">Sobrecarga</span>
+              <audio class="audio-fx__control" controls preload="none" aria-label="Sonido de chasquido y sobrecarga en el cuadro eléctrico">
+                <source src="assets/audio/panel-sobrecarga.mp3" type="audio/mpeg">
+              </audio>
+            </div>
+          </div>
+          <div class="acciones" aria-label="Configuraciones disponibles del cuadro eléctrico">
+            <a class="btn-accion" href="#config-1">Configuración 1</a>
+            <a class="btn-accion" href="#config-2">Configuración 2</a>
+            <a class="btn-accion" href="#config-3">Configuración 3</a>
+            <a class="btn-accion btn-accion--secundario" href="laboratorio.html">Investigar el laboratorio</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Estado 08.2: Configuración 2 (Suministro restablecido) -->
+      <section id="config-2" class="estado-target" aria-label="Configuración 2: suministro restablecido">
+        <div class="escena">
+          <img class="escena__imagen" src="assets/images/web/panel-correcto.jpg" alt="Cuadro eléctrico con los tres interruptores iluminados en rojo de forma estable.">
+        </div>
+
+        <div class="panel-narrativo">
+          <p class="aviso-estado"><strong>Suministro restablecido:</strong> los tres circuitos esenciales permanecen activos en rojo.</p>
+          <p class="narracion">Un zumbido recorre la estancia. Los tres indicadores del cuadro brillan en rojo y las luces se estabilizan. Esta vez, el suministro no se interrumpe.</p>
+          <p class="pensamiento">Ha funcionado.</p>
+          <div class="audio-fx-grupo">
+            <div class="audio-fx">
+              <svg class="audio-fx__icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+              <span class="audio-fx__etiqueta">Suministro</span>
+              <audio class="audio-fx__control" controls preload="none" aria-label="Sonido de encendido eléctrico y desbloqueo">
+                <source src="assets/audio/panel-suministro.mp3" type="audio/mpeg">
+              </audio>
+            </div>
+          </div>
+          <div class="acciones">
+            <a class="btn-accion btn-accion--primario" href="laboratorio-iluminado.html">Salir al laboratorio</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Estado 08.3: Configuración 3 (Acceso sin alimentación) -->
+      <section id="config-3" class="estado-target" aria-label="Configuración 3: acceso sin alimentación">
+        <div class="escena">
+          <img class="escena__imagen" src="assets/images/web/panel-parcial-a.jpg" alt="Cuadro eléctrico con dos pilotos iluminados en rojo (iluminación y terminal) y el tercero apagado (control de accesos).">
+        </div>
+
+        <div class="panel-narrativo">
+          <p class="aviso-estado aviso-estado--alerta"><strong>Suministro parcial:</strong> el control de accesos continúa desconectado.</p>
+          <p class="narracion">El laboratorio recupera la iluminación, aunque el tercer circuito sigue desconectado y el mecanismo de la puerta no responde.</p>
+          <p class="pensamiento">Todavía falta alimentar el control de accesos.</p>
+          <div class="acciones" aria-label="Configuraciones disponibles del cuadro eléctrico">
+            <a class="btn-accion" href="#config-1">Configuración 1</a>
+            <a class="btn-accion" href="#config-2">Configuración 2</a>
+            <a class="btn-accion" href="#config-3">Configuración 3</a>
+            <a class="btn-accion btn-accion--secundario" href="laboratorio.html">Restablecer emergencia y explorar</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Estado inicial (08): Selección de configuraciones -->
+      <section class="estado-default" aria-label="Panel del cuadro eléctrico">
+        <div class="escena">
+          <img class="escena__imagen" src="assets/images/web/panel-danado.jpg" alt="Primer plano del cuadro eléctrico con tres interruptores desconectados.">
+        </div>
+
+        <div class="panel-narrativo">
+          <p class="narracion">El cuadro eléctrico presenta tres protecciones desconectadas. Las etiquetas identifican los tres circuitos: <strong>1. Iluminación</strong> · <strong>2. Terminal informático</strong> · <strong>3. Control de accesos</strong>.</p>
+          <p class="pensamiento">Tengo que restablecer los circuitos necesarios para iluminar la sala y desbloquear la puerta sin provocar otro fallo.</p>
+          <div class="acciones" aria-label="Configuraciones disponibles del cuadro eléctrico">
+            <a class="btn-accion" href="#config-1">Configuración 1</a>
+            <a class="btn-accion" href="#config-2">Configuración 2</a>
+            <a class="btn-accion" href="#config-3">Configuración 3</a>
+            <a class="btn-accion btn-accion--secundario" href="laboratorio.html">Volver al laboratorio</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="pie-utilidades">
+      <span>Fase 3 · Cuadro eléctrico (3 circuitos)</span>
+      <span><a href="laboratorio.html">Volver al laboratorio</a></span>
+    </footer>
+  </div>
+</body>
+</html>

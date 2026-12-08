@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ECOS — Despertar y liberación</title>
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/componentes.css">
+</head>
+<body>
+  <a class="skip-link" href="#contenido-principal">Saltar al contenido principal</a>
+
+  <div class="juego">
+    <header class="cabecera">
+      <h1 class="cabecera__titulo"><strong>ECOS</strong> · Capítulo 1: El despertar</h1>
+      <div class="cabecera__estado">
+        <div class="audio-cabecera">
+          <svg class="audio-cabecera__icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+          <span class="audio-cabecera__etiqueta">Ambiente</span>
+          <audio class="audio-cabecera__control" controls autoplay loop preload="auto" aria-label="Ambiente sonoro del laboratorio">
+            <source src="assets/audio/ambiente-laboratorio.mp3" type="audio/mpeg">
+          </audio>
+        </div>
+      </div>
+    </header>
+
+    <main id="contenido-principal" class="escena-marco">
+      <!-- Estado 03.1: Primera muñeca (derecha) -->
+      <section id="sujecion" class="estado-target" aria-label="Primera sujeción en la camilla">
+        <div class="escena">
+          <img class="escena__imagen" src="assets/images/web/camilla-01.jpg" alt="Vista en primera persona sobre una camilla: ambas muñecas y el torso permanecen sujetos por correas de cuero.">
+          <div class="escena__hotspots">
+            <a class="hotspot" href="#sujecion-2" style="--x: 74%; --y: 50%; --w: 14%; --h: 18%;" aria-label="Liberar la correa de la muñeca derecha">
+              <span class="hotspot__etiqueta">Soltar muñeca derecha</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="panel-narrativo">
+          <p class="narracion">Dos correas mantienen sus muñecas inmovilizadas. Una tercera atraviesa su torso.</p>
+          <p class="pensamiento">¿Por qué estoy atado? Tengo que salir de aquí.</p>
+          <div class="acciones">
+            <a class="btn-accion btn-accion--primario" href="#forcejeo-1">Forcejear con la correa</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Estado 03.1b: Vibración al forcejear con la primera muñeca (sin liberar) -->
+      <section id="forcejeo-1" class="estado-target" aria-label="Forcejeo con la primera sujeción">
+        <div class="escena">
+          <img class="escena__imagen efecto-vibracion" src="assets/images/web/camilla-01.jpg" alt="La camilla tiembla levemente mientras tira de la muñeca derecha, pero la correa sigue sujeta.">
+          <div class="escena__hotspots">
+            <a class="hotspot" href="#sujecion-2" style="--x: 74%; --y: 50%; --w: 14%; --h: 18%;" aria-label="Liberar la correa de la muñeca derecha">
+              <span class="hotspot__etiqueta">Soltar muñeca derecha</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="panel-narrativo">
+          <p class="narracion">Tira con fuerza del brazo derecho, pero la sujeción resiste. Necesita alcanzar directamente el cierre de la muñeca.</p>
+          <p class="pensamiento">Solo tirando no basta… tengo que soltarla.</p>
+          <div class="audio-fx-grupo">
+            <div class="audio-fx">
+              <svg class="audio-fx__icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+              <span class="audio-fx__etiqueta">Forcejeo</span>
+              <audio class="audio-fx__control" controls preload="none" aria-label="Efecto sonoro de forcejeo con la correa">
+                <source src="assets/audio/forcejeo.mp3" type="audio/mpeg">
+              </audio>
+            </div>
+          </div>
+          <div class="acciones">
+            <a class="btn-accion btn-accion--primario" href="#sujecion">Forcejear con la correa</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Estado 03.2: Segunda muñeca (izquierda) -->
+      <section id="sujecion-2" class="estado-target" aria-label="Segunda sujeción en la camilla">
+        <div class="escena">
+          <img class="escena__imagen" src="assets/images/web/camilla-02.jpg" alt="La mano derecha ya está libre, mientras la muñeca izquierda y el torso continúan sujetos.">
+          <div class="escena__hotspots">
+            <a class="hotspot" href="#sujecion-3" style="--x: 11%; --y: 50%; --w: 14%; --h: 18%;" aria-label="Liberar la correa de la muñeca izquierda">
+              <span class="hotspot__etiqueta">Soltar muñeca izquierda</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="panel-narrativo">
+          <p class="narracion">Tira del brazo. La correa cede ligeramente hasta conseguir deslizar la mano derecha fuera de la sujeción.</p>
+          <p class="pensamiento">Vamos…</p>
+          <div class="audio-fx-grupo">
+            <div class="audio-fx">
+              <svg class="audio-fx__icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+              <span class="audio-fx__etiqueta">Correa liberada</span>
+              <audio class="audio-fx__control" controls preload="none" aria-label="Efecto sonoro al liberar la primera muñeca">
+                <source src="assets/audio/liberacion-muñeca.mp3" type="audio/mpeg">
+              </audio>
+            </div>
+          </div>
+          <div class="acciones">
+            <a class="btn-accion btn-accion--primario" href="#forcejeo-2">Intentar forcejear</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Estado 03.2b: Vibración al forcejear con la segunda muñeca (sin liberar) -->
+      <section id="forcejeo-2" class="estado-target" aria-label="Forcejeo con la segunda sujeción">
+        <div class="escena">
+          <img class="escena__imagen efecto-vibracion" src="assets/images/web/camilla-02.jpg" alt="La imagen vibra con el esfuerzo al tirar de la muñeca izquierda, que continúa sujeta.">
+          <div class="escena__hotspots">
+            <a class="hotspot" href="#sujecion-3" style="--x: 11%; --y: 50%; --w: 14%; --h: 18%;" aria-label="Liberar la correa de la muñeca izquierda">
+              <span class="hotspot__etiqueta">Soltar muñeca izquierda</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="panel-narrativo">
+          <p class="narracion">El cierre de la muñeca izquierda cede apenas un milímetro con el tirón. Tiene que desabrocharla directamente.</p>
+          <p class="pensamiento">Un poco más…</p>
+          <div class="audio-fx-grupo">
+            <div class="audio-fx">
+              <svg class="audio-fx__icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+              <span class="audio-fx__etiqueta">Forcejeo</span>
+              <audio class="audio-fx__control" controls preload="none" aria-label="Efecto sonoro de forcejeo con la segunda correa">
+                <source src="assets/audio/forcejeo.mp3" type="audio/mpeg">
+              </audio>
+            </div>
+          </div>
+          <div class="acciones">
+            <a class="btn-accion btn-accion--primario" href="#sujecion-2">Intentar forcejear</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Estado 03.3: Torso -->
+      <section id="sujecion-3" class="estado-target" aria-label="Sujeción del torso">
+        <div class="escena">
+          <img class="escena__imagen" src="assets/images/web/camilla-03.jpg" alt="Ambas manos están libres; únicamente queda abrochada la hebilla metálica sobre el torso.">
+          <div class="escena__hotspots">
+            <a class="hotspot" href="#liberado" style="--x: 43%; --y: 66%; --w: 14%; --h: 16%;" aria-label="Retirar la última correa del torso">
+              <span class="hotspot__etiqueta">Retirar última correa</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="panel-narrativo">
+          <p class="narracion">Con la mano libre, manipula el cierre de la otra sujeción. Sus dedos tiemblan, pero finalmente consigue abrirlo.</p>
+          <p class="pensamiento">Ya casi está.</p>
+          <div class="audio-fx-grupo">
+            <div class="audio-fx">
+              <svg class="audio-fx__icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+              <span class="audio-fx__etiqueta">Correa liberada</span>
+              <audio class="audio-fx__control" controls preload="none" aria-label="Efecto sonoro al liberar la segunda muñeca">
+                <source src="assets/audio/liberacion-muñeca.mp3" type="audio/mpeg">
+              </audio>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Estado 03.3 -> 04: Vibración intensa, desenfoque, fundido a negro y liberación completa -->
+      <section id="liberado" class="estado-target" aria-label="Liberación completa">
+        <div class="escena" style="position: relative; background-color: #020403;">
+          <img class="escena__imagen transicion-torso__imagen" src="assets/images/web/camilla-03.jpg" alt="" aria-hidden="true">
+          <div class="transicion-torso__contenido pantalla-oscura">
+            <div class="pantalla-oscura__texto">
+              <p>Desabrocha la correa del torso y se incorpora lentamente.</p>
+              <p class="pensamiento">Tranquilo… respira.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel-narrativo">
+          <p class="narracion">Tras un último esfuerzo, desabrocha la correa del torso, apoya los pies en el suelo y recupera el equilibrio.</p>
+          <p class="pensamiento">Tranquilo… respira.</p>
+          <div class="audio-fx-grupo">
+            <div class="audio-fx">
+              <svg class="audio-fx__icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+              <span class="audio-fx__etiqueta">Torso</span>
+              <audio class="audio-fx__control" controls preload="none" aria-label="Efecto sonoro al liberar la correa del torso">
+                <source src="assets/audio/liberacion-torso.mp3" type="audio/mpeg">
+              </audio>
+            </div>
+            <div class="audio-fx">
+              <svg class="audio-fx__icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+              <span class="audio-fx__etiqueta">Respiración</span>
+              <audio class="audio-fx__control" controls loop preload="none" aria-label="Respiración agitada del protagonista en bucle">
+                <source src="assets/audio/respiracion-protagonista.mp3" type="audio/mpeg">
+              </audio>
+            </div>
+          </div>
+          <div class="acciones">
+            <a class="btn-accion btn-accion--primario" href="puerta-bloqueada.html">Levantarse</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Estado inicial (02): Recuperar la consciencia -->
+      <section class="estado-default" aria-label="Recuperar la consciencia">
+        <div class="escena">
+          <img class="escena__imagen efecto-despertar" src="assets/images/web/camilla-01.jpg" alt="La visión recupera progresivamente la nitidez bajo una tenue iluminación de emergencia.">
+        </div>
+
+        <div class="panel-narrativo">
+          <p class="narracion">Abre los ojos con dificultad. Tiene la garganta seca. Intenta recordar cómo ha llegado hasta allí, pero no encuentra nada. Cuando intenta incorporarse, algo se lo impide.</p>
+          <p class="pensamiento">¿Dónde estoy? ¿Qué ha pasado? No… no recuerdo nada.</p>
+          <div class="acciones">
+            <a class="btn-accion btn-accion--primario" href="#sujecion">Intentar liberarse</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="pie-utilidades">
+      <span>Escena de apertura · Camilla</span>
+      <span><a href="index.html">Volver a la portada</a></span>
+    </footer>
+  </div>
+</body>
+</html>

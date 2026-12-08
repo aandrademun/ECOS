@@ -1,0 +1,146 @@
+/* ==========================================================================
+   ECOS — Ventanas emergentes declarativas (:target)
+   Soporta detalles 16:9, fotografía 4:3 y documentos verticales 3:4.
+   ========================================================================== */
+
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-modal);
+  display: none;
+  place-items: center;
+  padding: var(--espacio-md);
+  background-color: var(--color-velo-modal);
+  overflow-y: auto;
+}
+
+.modal:target {
+  display: grid;
+}
+
+.modal__caja {
+  width: min(100%, 960px);
+  max-height: calc(100dvh - 2rem);
+  overflow-y: auto;
+  background-color: var(--color-fondo-elevado);
+  border: 1px solid var(--color-borde-activo);
+  border-radius: var(--radio-lg);
+  box-shadow: var(--sombra-panel);
+  padding: var(--espacio-md);
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-md);
+}
+
+.modal__cabecera {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espacio-sm);
+  padding-bottom: var(--espacio-xs);
+  border-bottom: 1px solid var(--color-borde);
+}
+
+.modal__titulo {
+  font-size: var(--texto-lg);
+  color: var(--color-texto-fuerte);
+}
+
+.modal__cerrar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  font-size: 1.6rem;
+  font-weight: 400;
+  line-height: 1;
+  color: var(--color-texto-fuerte);
+  background-color: var(--color-superficie-alta);
+  border: 1px solid var(--color-borde-activo);
+  border-radius: var(--radio-sm);
+  text-decoration: none;
+}
+
+.modal__cerrar:hover,
+.modal__cerrar:focus-visible {
+  background-color: var(--color-acento-suave);
+  border-color: var(--color-foco);
+}
+
+/* Contenido multimedia dentro del modal */
+.modal__figura {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #050807;
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-md);
+  padding: var(--espacio-xs);
+}
+
+.modal__imagen {
+  width: auto;
+  max-width: 100%;
+  max-height: 55dvh;
+  height: auto;
+  object-fit: contain;
+  border-radius: var(--radio-sm);
+}
+
+/* Variante para documentos verticales 3:4 (periódico e informe) */
+.modal__cuerpo--documento {
+  display: grid;
+  grid-template-columns: minmax(220px, 0.95fr) minmax(260px, 1.05fr);
+  gap: var(--espacio-md);
+  align-items: start;
+}
+
+.modal__cuerpo--documento .modal__imagen {
+  max-height: 68dvh;
+}
+
+.modal__lectura {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-sm);
+}
+
+.documento-transcripcion {
+  padding: var(--espacio-sm) var(--espacio-md);
+  background-color: var(--color-superficie);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-sm);
+  font-size: var(--texto-sm);
+  color: var(--color-texto);
+}
+
+.documento-transcripcion h3 {
+  font-size: var(--texto-base);
+  color: var(--color-texto-fuerte);
+  margin-bottom: var(--espacio-xs);
+}
+
+.documento-transcripcion p + p {
+  margin-top: var(--espacio-xs);
+}
+
+@media (max-width: 760px) {
+  .modal {
+    padding: var(--espacio-xs);
+  }
+
+  .modal__caja {
+    max-height: calc(100dvh - 1rem);
+    padding: var(--espacio-sm);
+  }
+
+  .modal__cuerpo--documento {
+    grid-template-columns: 1fr;
+  }
+
+  .modal__cuerpo--documento .modal__imagen {
+    max-height: 48dvh;
+  }
+}

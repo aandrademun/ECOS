@@ -1,0 +1,640 @@
+/* ==========================================================================
+   ECOS — Componentes interactivos, narrativa, estados :target y transiciones
+   ========================================================================== */
+
+/* --- Sistema de estados declarativos con :target ---
+   Colocar .estado-default después de los .estado-target en el HTML
+   para que cualquier :target activo oculte el estado inicial sin JS. */
+.estado-target {
+  display: none;
+  scroll-margin-top: 6rem;
+}
+
+.estado-target:target {
+  display: block;
+}
+
+.estado-target:target ~ .estado-default {
+  display: none;
+}
+
+/* --- Zonas interactivas (hotspots posicionados en %) --- */
+.hotspot {
+  position: absolute;
+  top: var(--y, 0%);
+  left: var(--x, 0%);
+  width: var(--w, 10%);
+  height: var(--h, 10%);
+  min-width: 44px;
+  min-height: 44px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: var(--espacio-2xs);
+  border: 1.5px solid rgba(182, 240, 216, 0.45);
+  border-radius: var(--radio-sm);
+  background-color: rgba(116, 180, 155, 0.08);
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color var(--t-rapido), border-color var(--t-rapido), box-shadow var(--t-rapido);
+}
+
+.hotspot::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: var(--color-foco);
+  box-shadow: 0 0 0 4px rgba(182, 240, 216, 0.25);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  transition: transform var(--t-rapido), opacity var(--t-rapido);
+}
+
+.hotspot:hover,
+.hotspot:focus-visible {
+  background-color: rgba(116, 180, 155, 0.22);
+  border-color: var(--color-foco);
+  box-shadow: 0 0 18px rgba(182, 240, 216, 0.28);
+}
+
+.hotspot:hover::before,
+.hotspot:focus-visible::before {
+  transform: translate(-50%, -50%) scale(1.25);
+}
+
+.hotspot__etiqueta {
+  position: relative;
+  z-index: 2;
+  padding: 0.15rem 0.45rem;
+  font-size: var(--texto-xs);
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--color-texto-fuerte);
+  background-color: rgba(7, 10, 9, 0.9);
+  border: 1px solid var(--color-borde-activo);
+  border-radius: var(--radio-sm);
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity var(--t-rapido), transform var(--t-rapido);
+}
+
+.hotspot:hover .hotspot__etiqueta,
+.hotspot:focus-visible .hotspot__etiqueta {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* En pantallas táctiles sin hover, mantener visible una pista discreta */
+@media (hover: none) {
+  .hotspot__etiqueta {
+    opacity: 0.92;
+    transform: none;
+  }
+}
+
+/* --- Panel narrativo --- */
+.panel-narrativo {
+  position: relative;
+  z-index: var(--z-narrativa);
+  width: min(100%, calc(58dvh * 16 / 9));
+  margin-inline: auto;
+  padding: var(--espacio-md) var(--espacio-lg);
+  background-color: var(--color-superficie);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-md);
+  box-shadow: var(--sombra-panel);
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-xs);
+}
+
+.narracion {
+  color: var(--color-texto-fuerte);
+}
+
+.pensamiento {
+  color: var(--color-pensamiento);
+  font-style: italic;
+}
+
+.dialogo {
+  color: var(--color-texto-fuerte);
+  padding-left: var(--espacio-sm);
+  border-left: 2px solid var(--color-acento);
+}
+
+.aviso-estado {
+  padding: var(--espacio-xs) var(--espacio-sm);
+  border-radius: var(--radio-sm);
+  font-size: var(--texto-sm);
+  border: 1px solid var(--color-borde-activo);
+  background-color: var(--color-acento-suave);
+  color: var(--color-texto-fuerte);
+}
+
+.aviso-estado--alerta {
+  border-color: var(--color-alerta);
+  background-color: var(--color-alerta-suave);
+}
+
+/* --- Barra de acciones textuales (paridad completa con hotspots) --- */
+.acciones {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--espacio-xs);
+  margin-top: var(--espacio-2xs);
+}
+
+.btn-accion {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0.5rem 1rem;
+  font-size: var(--texto-sm);
+  font-weight: 600;
+  color: var(--color-texto-fuerte);
+  background-color: var(--color-superficie-alta);
+  border: 1px solid var(--color-borde-activo);
+  border-radius: var(--radio-sm);
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color var(--t-rapido), border-color var(--t-rapido), transform var(--t-rapido);
+}
+
+.btn-accion:hover,
+.btn-accion:focus-visible {
+  background-color: var(--color-acento-suave);
+  border-color: var(--color-foco);
+}
+
+.btn-accion--secundario {
+  color: var(--color-texto);
+  background-color: transparent;
+  border-color: var(--color-borde);
+}
+
+.btn-accion--primario {
+  background-color: rgba(116, 180, 155, 0.22);
+  border-color: var(--color-acento);
+}
+
+/* --- Pantallas atmosféricas de inicio y cierre (sin imagen principal) --- */
+.pantalla-oscura {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--espacio-md);
+  width: 100%;
+  height: 100%;
+  padding: var(--espacio-xl);
+  text-align: center;
+  background: radial-gradient(circle at center, #0c1411 0%, #020403 75%);
+}
+
+.pantalla-oscura__titulo {
+  font-size: var(--texto-xl);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-texto-fuerte);
+}
+
+.pantalla-oscura__texto {
+  max-width: 42ch;
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-sm);
+  font-size: var(--texto-lg);
+  color: var(--color-texto);
+}
+
+/* --- Portada principal (index.html) --- */
+.portada {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--espacio-md);
+  width: 100%;
+  height: 100%;
+  padding: var(--espacio-xl);
+  text-align: center;
+  background:
+    linear-gradient(180deg, rgba(7, 10, 9, 0.72) 0%, rgba(7, 10, 9, 0.88) 70%, rgba(4, 7, 6, 0.96) 100%),
+    url("../assets/images/web/laboratorio-oscuro.jpg") center / cover no-repeat;
+}
+
+.portada__eyebrow {
+  font-size: var(--texto-xs);
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--color-acento);
+  font-weight: 600;
+}
+
+.portada__titulo {
+  font-size: clamp(2.4rem, 1.8rem + 3vw, 4.4rem);
+  font-weight: 700;
+  letter-spacing: 0.32em;
+  text-indent: 0.32em;
+  color: var(--color-texto-fuerte);
+  text-shadow: 0 6px 28px rgba(0, 0, 0, 0.85);
+}
+
+.portada__subtitulo {
+  font-size: var(--texto-lg);
+  color: var(--color-pensamiento);
+  letter-spacing: 0.08em;
+}
+
+.portada__sinopsis {
+  max-width: 46ch;
+  font-size: var(--texto-sm);
+  color: var(--color-texto);
+}
+
+.btn-play {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--espacio-xs);
+  min-height: 48px;
+  padding: 0.75rem 1.75rem;
+  margin-top: var(--espacio-xs);
+  font-size: var(--texto-base);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-texto-fuerte);
+  background-color: rgba(116, 180, 155, 0.24);
+  border: 1.5px solid var(--color-foco);
+  border-radius: 999px;
+  text-decoration: none;
+  box-shadow: 0 0 28px rgba(116, 180, 155, 0.22);
+  transition: background-color var(--t-rapido), transform var(--t-rapido), box-shadow var(--t-rapido);
+}
+
+.btn-play:hover,
+.btn-play:focus-visible {
+  background-color: rgba(116, 180, 155, 0.38);
+  box-shadow: 0 0 36px rgba(182, 240, 216, 0.35);
+  transform: translateY(-1px);
+}
+
+.btn-play__icono {
+  width: 0;
+  height: 0;
+  border-style: solid;
+  border-width: 7px 0 7px 12px;
+  border-color: transparent transparent transparent var(--color-foco);
+}
+
+/* Transición luminosa suave al incorporarse de la camilla (03.3 -> 04) */
+.pantalla-transicion-clara {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--espacio-md);
+  width: 100%;
+  height: 100%;
+  padding: var(--espacio-xl);
+  text-align: center;
+  background: radial-gradient(circle at center, #e6eee9 0%, #c8d5ce 70%, #9eb0a6 100%);
+  color: #0b110f;
+}
+
+.pantalla-transicion-clara__texto {
+  max-width: 40ch;
+  font-size: var(--texto-lg);
+  font-weight: 500;
+}
+
+.pantalla-transicion-clara__pensamiento {
+  font-style: italic;
+  font-size: var(--texto-lg);
+  color: #16231e;
+}
+
+.pantalla-transicion-clara .btn-accion {
+  background-color: #121b18;
+  color: var(--color-texto-fuerte);
+  border-color: #294138;
+}
+
+.pantalla-transicion-clara .btn-accion:hover,
+.pantalla-transicion-clara .btn-accion:focus-visible {
+  background-color: #1c2b26;
+  border-color: #0b110f;
+}
+
+.transicion-torso__contenido {
+  position: absolute;
+  inset: 0;
+  z-index: var(--z-narrativa);
+}
+
+/* --- Animaciones y transiciones controladas (sin parpadeos repetidos) --- */
+@media (prefers-reduced-motion: no-preference) {
+  /* Latido sutil de los puntos interactivos */
+  .hotspot::before {
+    animation: pulso-suave 2.8s ease-in-out infinite;
+  }
+
+  /* Recuperación progresiva de nitidez al despertar (Escena 02) */
+  .efecto-despertar {
+    animation: aclarar-vista 2.2s ease-out forwards;
+  }
+
+  /* Transición breve del terminal al encenderse (Escena 06.4) */
+  .efecto-encendido {
+    animation: encendido-pantalla 0.55s ease-out forwards;
+  }
+
+  /* Destello único de sobrecarga eléctrica (Escena 08.1) */
+  .efecto-sobrecarga::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: var(--z-transicion);
+    background-color: rgba(234, 241, 237, 0.72);
+    pointer-events: none;
+    animation: destello-unico 0.6s ease-out forwards;
+  }
+
+  /* Vibración breve para forcejeo de muñecas (camilla.html) */
+  .efecto-vibracion {
+    animation: vibrar-esfuerzo 0.45s ease-in-out;
+  }
+
+  /* Esfuerzo final en torso: vibración intensa + desenfoque + fundido a negro */
+  .transicion-torso__imagen {
+    animation: esfuerzo-torso 1.6s ease-in forwards;
+  }
+
+  .transicion-torso__contenido {
+    animation: revelar-liberado 2.1s ease-out forwards;
+  }
+
+  /* Acercamiento con zoom a la puerta y retorno al encuadre (puerta-bloqueada.html) */
+  .efecto-zoom-puerta {
+    transform-origin: 77% 42%;
+    animation: acercar-y-volver 2.4s ease-in-out forwards;
+  }
+
+  /* Transición suave al salir de la camilla o cruzar puertas finales */
+  .transicion-entrada {
+    animation: fundido-entrada 0.55s ease-out forwards;
+  }
+
+  .transicion-final__velo {
+    position: absolute;
+    inset: 0;
+    z-index: var(--z-transicion);
+    background: radial-gradient(circle at center, rgba(230, 244, 238, 0.9), rgba(7, 10, 9, 0.96) 85%);
+    pointer-events: none;
+    opacity: 0;
+    animation: umbral-a-negro 2.2s ease-in-out forwards;
+  }
+
+  .transicion-final__contenido {
+    animation: mostrar-continuara 0.9s ease-out forwards;
+  }
+
+  /* Destello sutil inicial (3 ciclos, ~3.6 s) para invitar a pulsar efectos manuales */
+  .audio-fx {
+    animation: pulso-audio-aviso 1.2s ease-in-out 3;
+  }
+}
+
+@keyframes pulso-suave {
+  0%,
+  100% {
+    box-shadow: 0 0 0 3px rgba(182, 240, 216, 0.22);
+  }
+  50% {
+    box-shadow: 0 0 0 7px rgba(182, 240, 216, 0.08);
+  }
+}
+
+@keyframes aclarar-vista {
+  0% {
+    filter: blur(10px) brightness(0.45);
+  }
+  100% {
+    filter: blur(0) brightness(1);
+  }
+}
+
+@keyframes encendido-pantalla {
+  0% {
+    filter: brightness(0.15) contrast(1.2);
+  }
+  100% {
+    filter: brightness(1) contrast(1);
+  }
+}
+
+@keyframes destello-unico {
+  0% {
+    opacity: 0.75;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes vibrar-esfuerzo {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  20% {
+    transform: translate(-5px, 2px);
+  }
+  40% {
+    transform: translate(5px, -3px);
+  }
+  60% {
+    transform: translate(-4px, -2px);
+  }
+  80% {
+    transform: translate(4px, 2px);
+  }
+}
+
+@keyframes esfuerzo-torso {
+  0% {
+    transform: translate(0, 0) scale(1);
+    filter: blur(0) brightness(1);
+    opacity: 1;
+  }
+  15% {
+    transform: translate(-7px, 4px) scale(1.02);
+    filter: blur(1px) brightness(0.9);
+    opacity: 1;
+  }
+  30% {
+    transform: translate(8px, -4px) scale(1.03);
+    filter: blur(2.5px) brightness(0.75);
+    opacity: 1;
+  }
+  45% {
+    transform: translate(-6px, -3px) scale(1.02);
+    filter: blur(4px) brightness(0.55);
+    opacity: 1;
+  }
+  65% {
+    transform: translate(3px, 2px) scale(1.01);
+    filter: blur(7px) brightness(0.25);
+    opacity: 0.7;
+  }
+  100% {
+    transform: translate(0, 0) scale(1);
+    filter: blur(10px) brightness(0.05);
+    opacity: 0;
+  }
+}
+
+@keyframes revelar-liberado {
+  0%,
+  68% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes acercar-y-volver {
+  0% {
+    transform: scale(1);
+  }
+  42% {
+    transform: scale(1.62);
+  }
+  62% {
+    transform: scale(1.62);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes fundido-entrada {
+  0% {
+    opacity: 0.55;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes umbral-a-negro {
+  0% {
+    opacity: 0.85;
+  }
+  35% {
+    opacity: 0.7;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes mostrar-continuara {
+  0% {
+    opacity: 0.65;
+    transform: translateY(4px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulso-audio-aviso {
+  0%,
+  100% {
+    border-color: var(--color-borde);
+    box-shadow: none;
+  }
+  50% {
+    border-color: var(--color-foco);
+    box-shadow: 0 0 14px rgba(182, 240, 216, 0.35);
+  }
+}
+
+.pie-utilidades a:hover,
+.pie-utilidades a:focus-visible {
+  color: var(--color-foco);
+}
+
+/* --- Efectos sonoros discretos laterales en escenas (:target sin autoplay) --- */
+.audio-fx-grupo {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--espacio-xs);
+  margin-top: var(--espacio-2xs);
+}
+
+.audio-fx {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--espacio-xs);
+  padding: 0.25rem 0.6rem;
+  background-color: rgba(7, 10, 9, 0.72);
+  border: 1px solid var(--color-borde);
+  border-radius: 999px;
+}
+
+.audio-fx__icono {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+  color: var(--color-acento);
+}
+
+.audio-fx__etiqueta {
+  font-size: var(--texto-xs);
+  color: var(--color-texto-atenuado);
+  white-space: nowrap;
+}
+
+.audio-fx__control {
+  height: 26px;
+  width: 195px;
+  max-width: 100%;
+  color-scheme: dark;
+}
+
+@media (max-width: 700px) {
+  .panel-narrativo {
+    width: 100%;
+    padding: var(--espacio-sm) var(--espacio-md);
+  }
+
+  .btn-accion {
+    flex: 1 1 auto;
+  }
+
+  .audio-cabecera {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .audio-cabecera__control {
+    flex: 1 1 170px;
+    width: auto;
+  }
+}

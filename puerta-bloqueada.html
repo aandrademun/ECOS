@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ECOS — La puerta bloqueada</title>
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/componentes.css">
+</head>
+<body>
+  <a class="skip-link" href="#contenido-principal">Saltar al contenido principal</a>
+
+  <div class="juego">
+    <header class="cabecera">
+      <h1 class="cabecera__titulo"><strong>ECOS</strong> · Capítulo 1: El despertar</h1>
+      <div class="cabecera__estado">
+        <div class="audio-cabecera">
+          <svg class="audio-cabecera__icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+          <span class="audio-cabecera__etiqueta">Exploración</span>
+          <audio class="audio-cabecera__control" controls autoplay loop preload="auto" aria-label="Música ambiental de exploración">
+            <source src="assets/audio/musica-exploracion.mp3" type="audio/mpeg">
+          </audio>
+        </div>
+      </div>
+    </header>
+
+    <main id="contenido-principal" class="escena-marco">
+      <!-- Estado 05: Acercamiento automático con zoom a la puerta, intento fallido y retorno al encuadre -->
+      <section id="bloqueada" class="estado-target" aria-label="Puerta bloqueada">
+        <div class="escena">
+          <img class="escena__imagen efecto-zoom-puerta" src="assets/images/web/laboratorio-oscuro.jpg" alt="Acercamiento hacia la puerta metálica del laboratorio, que permanece cerrada e inmóvil tras intentar accionarla.">
+        </div>
+
+        <div class="panel-narrativo">
+          <p class="aviso-estado"><strong>Objetivo:</strong> Encuentra una forma de abrir la puerta.</p>
+          <p class="narracion">Se acerca a la puerta metálica y acciona el mecanismo electrónico, pero permanece apagado. No ocurre nada. Empuja la hoja, inmóvil.</p>
+          <p class="dialogo">—¿Hola? ¿Hay alguien ahí?</p>
+          <p class="narracion">Nadie responde.</p>
+          <p class="pensamiento">El sistema no responde. Quizá sea por el corte de electricidad. Tiene que haber alguna forma de abrirla.</p>
+          <div class="audio-fx-grupo">
+            <div class="audio-fx">
+              <svg class="audio-fx__icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+              <span class="audio-fx__etiqueta">1. Pasos</span>
+              <audio class="audio-fx__control" controls preload="none" aria-label="Pasos de acercamiento a la puerta">
+                <source src="assets/audio/pasos-puerta.mp3" type="audio/mpeg">
+              </audio>
+            </div>
+            <div class="audio-fx">
+              <svg class="audio-fx__icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+              <span class="audio-fx__etiqueta">2. Puerta</span>
+              <audio class="audio-fx__control" controls preload="none" aria-label="Intento fallido de apertura en puerta bloqueada">
+                <source src="assets/audio/puerta-bloqueada.mp3" type="audio/mpeg">
+              </audio>
+            </div>
+          </div>
+          <div class="acciones">
+            <a class="btn-accion btn-accion--primario" href="laboratorio.html">Explorar el laboratorio</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Estado inicial (04): Un lugar desconocido -->
+      <section class="estado-default" aria-label="Un lugar desconocido">
+        <div class="escena transicion-entrada">
+          <img class="escena__imagen" src="assets/images/web/laboratorio-oscuro.jpg" alt="Vista general de un laboratorio subterráneo con una camilla central, mesa de trabajo, maquinaria dañada, cuadro eléctrico y puertas.">
+          <div class="escena__hotspots">
+            <a class="hotspot" href="#bloqueada" style="--x: 70.5%; --y: 24.5%; --w: 14%; --h: 34%;" aria-label="Acercarse a la puerta metálica e intentar abrirla">
+              <span class="hotspot__etiqueta">Acercarse a la puerta</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="panel-narrativo">
+          <p class="narracion">El frío del suelo atraviesa sus pies descalzos. El aire huele a humedad y plástico quemado. No hay nadie. Recorre la estancia con la mirada, buscando algo que le resulte familiar.</p>
+          <p class="pensamiento">¿Un hospital? No… esto no parece un hospital. Tiene que haber alguien más.</p>
+          <div class="acciones">
+            <a class="btn-accion btn-accion--primario" href="#bloqueada">Acercarse a la puerta</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="pie-utilidades">
+      <span>Laboratorio subterráneo</span>
+      <span><a href="camilla.html">Paso anterior</a></span>
+    </footer>
+  </div>
+</body>
+</html>

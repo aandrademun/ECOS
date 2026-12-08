@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ECOS — Capítulo 1: El despertar</title>
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/componentes.css">
+</head>
+<body>
+  <a class="skip-link" href="#contenido-principal">Saltar al contenido principal</a>
+
+  <div class="juego">
+    <header class="cabecera">
+      <p class="cabecera__titulo"><strong>ECOS</strong> · Novela gráfica interactiva</p>
+      <div class="cabecera__estado">
+        <span class="objetivo-pill">Capítulo 1: El despertar</span>
+        <div class="audio-cabecera audio-cabecera--destacada">
+          <svg class="audio-cabecera__icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+          <span class="audio-cabecera__etiqueta">Portada</span>
+          <audio class="audio-cabecera__control" controls autoplay loop preload="auto" aria-label="Música ambiental de portada">
+            <source src="assets/audio/musica-portada.mp3" type="audio/mpeg">
+          </audio>
+        </div>
+      </div>
+    </header>
+
+    <main id="contenido-principal" class="escena-marco">
+      <!-- Estado 01: La sobrecarga (activado al pulsar Play) -->
+      <section id="sobrecarga" class="estado-target" aria-label="Escena 1: La sobrecarga">
+        <div class="escena efecto-sobrecarga">
+          <div class="pantalla-oscura">
+            <div class="pantalla-oscura__texto">
+              <p>Primero fue el ruido.</p>
+              <p>Después, la oscuridad.</p>
+              <p>Y entonces… el dolor.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel-narrativo">
+          <p class="narracion">Un zumbido eléctrico aumenta de intensidad hasta que una descarga interrumpe el silencio. Todo queda a oscuras.</p>
+          <div class="audio-fx-grupo">
+            <div class="audio-fx">
+              <svg class="audio-fx__icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+              <span class="audio-fx__etiqueta">Sobrecarga</span>
+              <audio class="audio-fx__control" controls preload="none" aria-label="Efecto sonoro de la sobrecarga eléctrica">
+                <source src="assets/audio/sobrecarga.mp3" type="audio/mpeg">
+              </audio>
+            </div>
+          </div>
+          <div class="acciones">
+            <a class="btn-accion btn-accion--primario" href="camilla.html">Despertar</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Estado inicial: Portada principal -->
+      <section class="estado-default" aria-label="Portada de ECOS">
+        <div class="escena">
+          <div class="portada">
+            <p class="portada__eyebrow">Capítulo 1</p>
+            <h1 class="portada__titulo">ECOS</h1>
+            <p class="portada__subtitulo">El despertar</p>
+            <p class="portada__sinopsis">Un hombre despierta sin recuerdos en una estancia subterránea aislada. Explora el entorno, interpreta las pistas y encuentra la salida.</p>
+            <a class="btn-play" href="#sobrecarga">
+              <span class="btn-play__icono" aria-hidden="true"></span>
+              <span>Comenzar</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="panel-narrativo">
+          <p class="narracion">Experiencia narrativa interactiva. Pulsa sobre las zonas destacadas en cada escena o utiliza la navegación por teclado (<kbd>Tab</kbd> y <kbd>Intro</kbd>).</p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="pie-utilidades">
+      <span>ECOS · Capítulo 1</span>
+      <span>Navegación accesible por teclado y pantalla táctil</span>
+    </footer>
+  </div>
+</body>
+</html>

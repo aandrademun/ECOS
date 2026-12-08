@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ECOS — Exploración del laboratorio</title>
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/componentes.css">
+  <link rel="stylesheet" href="css/modales.css">
+</head>
+<body>
+  <a class="skip-link" href="#contenido-principal">Saltar al contenido principal</a>
+
+  <div class="juego">
+    <header class="cabecera">
+      <h1 class="cabecera__titulo"><strong>ECOS</strong> · Capítulo 1: El despertar</h1>
+      <div class="cabecera__estado">
+        <span class="objetivo-pill">Objetivo: Encuentra una forma de abrir la puerta</span>
+        <div class="audio-cabecera">
+          <svg class="audio-cabecera__icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+          <span class="audio-cabecera__etiqueta">Exploración</span>
+          <audio class="audio-cabecera__control" controls autoplay loop preload="auto" aria-label="Música ambiental de exploración">
+            <source src="assets/audio/musica-exploracion.mp3" type="audio/mpeg">
+          </audio>
+        </div>
+      </div>
+    </header>
+
+    <main id="contenido-principal" class="escena-marco">
+      <div class="escena">
+        <img class="escena__imagen" src="assets/images/web/laboratorio-oscuro.jpg" alt="Vista general del laboratorio bajo iluminación de emergencia, con mesa de trabajo en primer plano, camilla, máquina experimental, cuadro eléctrico, puerta cerrada y acceso al baño.">
+        <div class="escena__hotspots">
+          <a class="hotspot" href="#foto" style="--x: 14%; --y: 62%; --w: 9.5%; --h: 17%;" aria-label="Examinar la fotografía familiar sobre la mesa">
+            <span class="hotspot__etiqueta">Fotografía</span>
+          </a>
+          <a class="hotspot" href="#documento" style="--x: 24%; --y: 67%; --w: 13%; --h: 14%;" aria-label="Leer el informe de investigación sobre la mesa">
+            <span class="hotspot__etiqueta">Informe</span>
+          </a>
+          <a class="hotspot" href="#periodico" style="--x: 37.5%; --y: 69%; --w: 16.5%; --h: 16%;" aria-label="Leer el periódico sobre la mesa">
+            <span class="hotspot__etiqueta">Periódico</span>
+          </a>
+          <a class="hotspot" href="#terminal" style="--x: 58%; --y: 62%; --w: 17%; --h: 22%;" aria-label="Examinar el terminal informático">
+            <span class="hotspot__etiqueta">Terminal</span>
+          </a>
+          <a class="hotspot" href="#maquina" style="--x: 42%; --y: 22%; --w: 15%; --h: 22%;" aria-label="Examinar la máquina experimental dañada">
+            <span class="hotspot__etiqueta">Máquina</span>
+          </a>
+          <a class="hotspot" href="panel.html" style="--x: 61.5%; --y: 25%; --w: 8%; --h: 17%;" aria-label="Examinar el cuadro eléctrico en la pared">
+            <span class="hotspot__etiqueta">Cuadro eléctrico</span>
+          </a>
+          <a class="hotspot" href="#puerta" style="--x: 70.5%; --y: 24.5%; --w: 14%; --h: 34%;" aria-label="Comprobar la puerta bloqueada">
+            <span class="hotspot__etiqueta">Puerta</span>
+          </a>
+          <a class="hotspot" href="bano.html" style="--x: 90%; --y: 20%; --w: 9%; --h: 52%;" aria-label="Entrar en el baño anexo">
+            <span class="hotspot__etiqueta">Baño</span>
+          </a>
+        </div>
+      </div>
+
+      <section class="panel-narrativo" aria-label="Exploración del laboratorio">
+        <p class="narracion">La respuesta debe estar en algún lugar de aquella habitación.</p>
+        <div class="acciones" aria-label="Elementos interactivos del laboratorio">
+          <a class="btn-accion btn-accion--secundario" href="#maquina">Máquina</a>
+          <a class="btn-accion btn-accion--secundario" href="#foto">Fotografía</a>
+          <a class="btn-accion btn-accion--secundario" href="#periodico">Periódico</a>
+          <a class="btn-accion btn-accion--secundario" href="#documento">Informe</a>
+          <a class="btn-accion btn-accion--secundario" href="#terminal">Terminal</a>
+          <a class="btn-accion btn-accion--secundario" href="#puerta">Puerta</a>
+          <a class="btn-accion" href="bano.html">Entrar en el baño</a>
+          <a class="btn-accion btn-accion--primario" href="panel.html">Examinar cuadro eléctrico</a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="pie-utilidades">
+      <span>Fase 2 · Exploración libre</span>
+      <span><a href="puerta-bloqueada.html#bloqueada">Paso anterior</a></span>
+    </footer>
+  </div>
+
+  <!-- Modal 06.1: Máquina experimental -->
+  <aside id="maquina" class="modal" role="dialog" aria-modal="true" aria-labelledby="titulo-maquina">
+    <div class="modal__caja">
+      <div class="modal__cabecera">
+        <h2 id="titulo-maquina" class="modal__titulo">Máquina experimental</h2>
+        <a class="modal__cerrar" href="#" aria-label="Cerrar ventana y volver al laboratorio"><span aria-hidden="true">&times;</span></a>
+      </div>
+      <figure class="modal__figura">
+        <img class="modal__imagen" src="assets/images/web/maquina.jpg" alt="Detalle de la máquina experimental con la carcasa ennegrecida, marcas de quemaduras y cables rotos hacia la camilla." loading="lazy">
+      </figure>
+      <p class="narracion">Parte de la carcasa está ennegrecida. El olor a plástico quemado es más intenso aquí. Los cables llegan hasta la camilla.</p>
+      <p class="pensamiento">Esto estaba conectado a mí. ¿Qué estaban intentando hacerme? Parece que ha sufrido una sobrecarga. Si vuelvo a darle corriente, podría provocar otro corte.</p>
+      <div class="acciones">
+        <a class="btn-accion btn-accion--primario" href="#">Volver al laboratorio</a>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Modal 06.2: Fotografía familiar -->
+  <aside id="foto" class="modal" role="dialog" aria-modal="true" aria-labelledby="titulo-foto">
+    <div class="modal__caja">
+      <div class="modal__cabecera">
+        <h2 id="titulo-foto" class="modal__titulo">Fotografía familiar</h2>
+        <a class="modal__cerrar" href="#" aria-label="Cerrar ventana y volver al laboratorio"><span aria-hidden="true">&times;</span></a>
+      </div>
+      <figure class="modal__figura">
+        <img class="modal__imagen" src="assets/images/web/foto-familiar.jpg" alt="Fotografía en papel dentro de un marco metálico en la que sonríen un hombre joven de pelo oscuro y una niña." loading="lazy">
+      </figure>
+      <p class="narracion">Los bordes están desgastados. Alguien ha conservado aquella fotografía durante mucho tiempo.</p>
+      <p class="pensamiento">Parecen felices. ¿Por qué alguien guardaría una foto así en este lugar? Ojalá pudiera recordar algo parecido.</p>
+      <div class="acciones">
+        <a class="btn-accion btn-accion--primario" href="#">Volver al laboratorio</a>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Modal 06.3: Periódico -->
+  <aside id="periodico" class="modal" role="dialog" aria-modal="true" aria-labelledby="titulo-periodico">
+    <div class="modal__caja">
+      <div class="modal__cabecera">
+        <h2 id="titulo-periodico" class="modal__titulo">Periódico</h2>
+        <a class="modal__cerrar" href="#" aria-label="Cerrar ventana y volver al laboratorio"><span aria-hidden="true">&times;</span></a>
+      </div>
+      <div class="modal__cuerpo--documento">
+        <figure class="modal__figura">
+          <img class="modal__imagen" src="assets/images/web/periodico.png" alt="Portada de El Diario Nacional fechada el 02/04/2027 con el titular: El virus ECOS continúa expandiéndose." loading="lazy">
+        </figure>
+        <div class="modal__lectura">
+          <div class="documento-transcripcion">
+            <h3>EL DIARIO NACIONAL · 02/04/2027</h3>
+            <p><strong>EL VIRUS ECOS CONTINÚA EXPANDIÉNDOSE</strong></p>
+            <p><em>Las autoridades sanitarias alertan del aumento de contagios y de la aparición de alteraciones neurológicas.</em></p>
+            <p>Los casos de infección por el virus ECOS continúan aumentando. Los primeros síntomas identificados incluyen dolores de cabeza persistentes, sensación de presión en los oídos, insomnio y fatiga.</p>
+            <p>Los especialistas han observado también alteraciones del comportamiento en algunos pacientes, aunque todavía se desconoce el alcance de sus efectos sobre el sistema nervioso.</p>
+            <p>Las autoridades sanitarias solicitan prudencia a la población mientras los equipos de investigación trabajan para comprender el origen y la evolución de la enfermedad.</p>
+          </div>
+          <p class="pensamiento">¿ECOS? ¿Qué ha ocurrido ahí fuera? ¿Tendrá algo que ver con este lugar?</p>
+          <div class="acciones">
+            <a class="btn-accion btn-accion--primario" href="#">Volver al laboratorio</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Modal 06.4: Terminal informático -->
+  <aside id="terminal" class="modal" role="dialog" aria-modal="true" aria-labelledby="titulo-terminal">
+    <div class="modal__caja">
+      <div class="modal__cabecera">
+        <h2 id="titulo-terminal" class="modal__titulo">Terminal informático</h2>
+        <a class="modal__cerrar" href="#" aria-label="Cerrar ventana y volver al laboratorio"><span aria-hidden="true">&times;</span></a>
+      </div>
+      <figure class="modal__figura">
+        <img class="modal__imagen efecto-encendido" src="assets/images/web/terminal.jpg" alt="Pantalla del ordenador portátil encendida mostrando: Estado del sistema, Fecha 13/09/2030, Conexión de red sin señal, Suministro eléctrico desconectado y Advertencia de nivel de batería crítico al 4 por ciento." loading="lazy">
+      </figure>
+      <p class="narracion">Pulsa el botón de encendido. La pantalla cobra vida un instante antes de mostrar el aviso de batería crítica y falta de señal.</p>
+      <p class="pensamiento">Sin señal y sin corriente… Si consigo recuperar la electricidad, quizá pueda averiguar algo más.</p>
+      <div class="acciones">
+        <a class="btn-accion btn-accion--primario" href="#">Volver al laboratorio</a>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Modal 06.5: Informe de investigación -->
+  <aside id="documento" class="modal" role="dialog" aria-modal="true" aria-labelledby="titulo-documento">
+    <div class="modal__caja">
+      <div class="modal__cabecera">
+        <h2 id="titulo-documento" class="modal__titulo">Informe de investigación</h2>
+        <a class="modal__cerrar" href="#" aria-label="Cerrar ventana y volver al laboratorio"><span aria-hidden="true">&times;</span></a>
+      </div>
+      <div class="modal__cuerpo--documento">
+        <figure class="modal__figura">
+          <img class="modal__imagen" src="assets/images/web/informe-ecos.png" alt="Informe de investigación sobre el virus ECOS con resonancia cerebral, comparativa de actividad eléctrica y notas técnicas." loading="lazy">
+        </figure>
+        <div class="modal__lectura">
+          <div class="documento-transcripcion">
+            <h3>INFORME DE INVESTIGACIÓN — VIRUS ECOS</h3>
+            <p><em>Observaciones sobre las alteraciones neurológicas</em></p>
+            <p>Los pacientes afectados presentan alteraciones progresivas de determinadas funciones neurológicas: cefaleas persistentes, presión auditiva, trastornos del sueño, fatiga y cambios en el comportamiento.</p>
+            <p>La investigación evalúa los efectos del virus sobre la actividad cerebral —con incremento de actividad en regiones temporales y posible afectación del sueño— y posibles vías de intervención experimental. Estado de la investigación: <strong>EN CURSO</strong>.</p>
+          </div>
+          <p class="pensamiento">Alteraciones neurológicas… procedimientos experimentales. ¿Qué hicieron en esta habitación?</p>
+          <div class="acciones">
+            <a class="btn-accion btn-accion--primario" href="#">Volver al laboratorio</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Modal 06.6: Puerta bloqueada -->
+  <aside id="puerta" class="modal" role="dialog" aria-modal="true" aria-labelledby="titulo-puerta">
+    <div class="modal__caja">
+      <div class="modal__cabecera">
+        <h2 id="titulo-puerta" class="modal__titulo">Puerta bloqueada</h2>
+        <a class="modal__cerrar" href="#" aria-label="Cerrar ventana y volver al laboratorio"><span aria-hidden="true">&times;</span></a>
+      </div>
+      <p class="narracion">El mecanismo continúa apagado.</p>
+      <p class="pensamiento">Sin electricidad no voy a poder abrirla.</p>
+      <div class="audio-fx-grupo">
+        <div class="audio-fx">
+          <svg class="audio-fx__icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+          <span class="audio-fx__etiqueta">Puerta</span>
+          <audio class="audio-fx__control" controls preload="none" aria-label="Sonido de puerta sin corriente">
+            <source src="assets/audio/puerta-bloqueada.mp3" type="audio/mpeg">
+          </audio>
+        </div>
+      </div>
+      <div class="acciones">
+        <a class="btn-accion btn-accion--primario" href="#">Volver al laboratorio</a>
+      </div>
+    </div>
+  </aside>
+</body>
+</html>
